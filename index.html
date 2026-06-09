@@ -1,0 +1,38 @@
+<style>
+  #btn{
+   background-color: skyblue;
+  }
+  #inputbox{
+   border:solid black 3px;
+  }
+  .todo{
+
+   margin-top:50px;
+   margin-left: 30px;
+   
+  }
+ 
+</style>
+<div class="todo">
+<input id="inputbox" type="text">
+<button id="btn">Add</button>
+<ul id="container">
+   <li>
+      Hello
+      <button onclick="deleteItem(event)">Delete</button>
+   </li>
+</ul>
+</div>
+<script>
+    var inputbox=document.getElementById("inputbox")
+    var btn=document.getElementById("btn")
+    var container=document.getElementById("container")
+    btn.addEventListener("click",function(){
+      var li=document.createElement("li")
+      li.innerHTML=inputbox.value + "<button onclick ="+"deleteItem(event)"+">Delete</button>"
+      container.append(li)
+    })
+    function deleteItem(event){
+      event.target.parentElement.remove()
+    }
+</script>
